@@ -1,0 +1,324 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ABM Hackathon//Fake Calendar//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Петрова А.С. - ноябрь 2026 (учебный)
+X-WR-TIMEZONE:Europe/Moscow
+BEGIN:VTIMEZONE
+TZID:Europe/Moscow
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0300
+TZNAME:MSK
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fake-petrova-001@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261102T100000
+DTEND;TZID=Europe/Moscow:20261102T110000
+SUMMARY:Планёрка бюро
+LOCATION:Переговорная\, офис
+DESCRIPTION:Еженедельная планёрка
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-002@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261102T140000
+DTEND;TZID=Europe/Moscow:20261102T153000
+SUMMARY:Встреча с Васильковым - стратегия по 
+ налоговой
+LOCATION:Офис бюро
+DESCRIPTION:ИП Васильков\, обсуждение возражен
+ ий по акту проверки
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-003@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261103T110000
+DTEND;TZID=Europe/Moscow:20261103T120000
+SUMMARY:Созвон Первоцвет (увольнение)
+LOCATION:Zoom
+DESCRIPTION:Онлайн-созвон с директором ООО Пер
+ воцвет
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-004@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261103T160000
+DTEND;TZID=Europe/Moscow:20261103T170000
+SUMMARY:Стоматолог
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-005@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261105T103000
+DTEND;TZID=Europe/Moscow:20261105T130000
+SUMMARY:Суд: Первоцвет\, заседание
+LOCATION:Мещанский районный суд\, зал 12
+DESCRIPTION:Трудовой спор\, первое заседание
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-006@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261106T120000
+DTEND;TZID=Europe/Moscow:20261106T130000
+SUMMARY:Лисицына - аренда\, расторжение
+LOCATION:Офис бюро
+DESCRIPTION:ИП Лисицына Е.А.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-007@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261109T100000
+DTEND;TZID=Europe/Moscow:20261109T110000
+SUMMARY:Планёрка бюро
+LOCATION:Переговорная\, офис
+DESCRIPTION:Еженедельная планёрка
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-008@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261109T150000
+DTEND;TZID=Europe/Moscow:20261109T160000
+SUMMARY:ЗаряФарм: созвон по знаку
+LOCATION:Телемост
+DESCRIPTION:Товарный знак\, список классов МКТ
+ У
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-009@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261110T093000
+DTEND;TZID=Europe/Moscow:20261110T123000
+SUMMARY:9 ААС - Васильков
+LOCATION:Девятый арбитражный апелляционный 
+ суд
+DESCRIPTION:Налоговый спор\, апелляция
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-010@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261110T183000
+DTEND;TZID=Europe/Moscow:20261110T193000
+SUMMARY:Парикмахер
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-011@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261111T110000
+DTEND;TZID=Europe/Moscow:20261111T130000
+SUMMARY:по Лисицыной: осмотр помещения
+LOCATION:Москва\, ул. Учебная\, 5
+DESCRIPTION:Осмотр помещения с арендодателем
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-012@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261112T140000
+DTEND;TZID=Europe/Moscow:20261112T150000
+SUMMARY:Консультация Первоцвет (HR)
+LOCATION:Офис бюро
+DESCRIPTION:Устная консультация по кадровому 
+ вопросу
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-013@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261113T100000
+DTEND;TZID=Europe/Moscow:20261113T113000
+SUMMARY:Васильков В.В. - подписание доп. согла
+ шения
+LOCATION:Офис бюро
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-014@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261113T170000
+DTEND;TZID=Europe/Moscow:20261113T180000
+SUMMARY:День рождения коллеги
+LOCATION:Офис бюро
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-015@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261116T100000
+DTEND;TZID=Europe/Moscow:20261116T110000
+SUMMARY:Планёрка бюро
+LOCATION:Переговорная\, офис
+DESCRIPTION:Еженедельная планёрка
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-016@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261116T130000
+DTEND;TZID=Europe/Moscow:20261116T140000
+SUMMARY:Деловой обед с Заря-Фарм
+LOCATION:Ресторан «Учебный»
+DESCRIPTION:Знакомство с новым директором по И
+ С
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-017@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261117T110000
+DTEND;TZID=Europe/Moscow:20261117T120000
+SUMMARY:Видеозвонок с экспертом (Заря)
+LOCATION:Zoom
+DESCRIPTION:Консультация эксперта по сходству
+  знаков
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-018@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261118T100000
+DTEND;TZID=Europe/Moscow:20261118T120000
+SUMMARY:Мещанский суд\, Первоцвета 2-е заседа
+ ние
+LOCATION:Мещанский районный суд\, зал 12
+DESCRIPTION:Допрос свидетелей
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-019@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261118T160000
+DTEND;TZID=Europe/Moscow:20261118T170000
+SUMMARY:Васильков: подготовка к ИФНС
+LOCATION:Офис бюро
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-020@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261119T120000
+DTEND;TZID=Europe/Moscow:20261119T130000
+SUMMARY:Лисицына - звонок про ключи
+LOCATION:Телефон
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-021@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261119T150000
+DTEND;TZID=Europe/Moscow:20261119T160000
+SUMMARY:Стоматолог (повторно)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-022@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261120T100000
+DTEND;TZID=Europe/Moscow:20261120T140000
+SUMMARY:Выезд в Роспатент (ЗаряФарм)
+LOCATION:Роспатент\, Бережковская наб.
+DESCRIPTION:Подача документов по знаку
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-023@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261123T100000
+DTEND;TZID=Europe/Moscow:20261123T113000
+SUMMARY:Планёрка бюро
+LOCATION:Переговорная\, офис
+DESCRIPTION:Три проекта: Ромашка\, Гранит-Строй
+ \, Тихая гавань
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-024@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261123T140000
+DTEND;TZID=Europe/Moscow:20261123T150000
+SUMMARY:ВКС Первоцвет - клиент
+LOCATION:Телемост
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-025@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261124T110000
+DTEND;TZID=Europe/Moscow:20261124T120000
+SUMMARY:АС Москвы: Васильков (подготовка)
+LOCATION:Офис бюро
+DESCRIPTION:Подготовка к заседанию
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-026@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261124T150000
+DTEND;TZID=Europe/Moscow:20261124T160000
+SUMMARY:ИП Л. - подписание соглашения
+LOCATION:Офис бюро
+DESCRIPTION:Доп. соглашение к договору аренды
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-027@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261125T090000
+DTEND;TZID=Europe/Moscow:20261125T100000
+SUMMARY:Врач
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-028@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261125T130000
+DTEND;TZID=Europe/Moscow:20261125T143000
+SUMMARY:Заря-Фарм: возражения Роспатента
+LOCATION:Офис бюро
+DESCRIPTION:Разбор уведомления Роспатента
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-029@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261126T100000
+DTEND;TZID=Europe/Moscow:20261126T123000
+SUMMARY:Суд: Первоцвет\, решение
+LOCATION:Мещанский районный суд\, зал 12
+DESCRIPTION:Оглашение решения
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-030@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261127T110000
+DTEND;TZID=Europe/Moscow:20261127T120000
+SUMMARY:Васильков - итоги месяца
+LOCATION:Офис бюро
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fake-petrova-031@abm-hackathon.example
+DTSTAMP:20261120T090000Z
+DTSTART;TZID=Europe/Moscow:20261127T160000
+DTEND;TZID=Europe/Moscow:20261127T170000
+SUMMARY:Сверка по часам с помощником
+LOCATION:Офис бюро
+DESCRIPTION:Сверка записей в журнале часов
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
