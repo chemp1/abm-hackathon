@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хронология дела</title>
+<!-- Шаблон анимированного таймлайна. Без внешних скриптов и шрифтов.
+     Что менять: массив событий в <script id="events"> и заголовок в <script id="meta">.
+     Режим для Word: открыть файл с #static в адресе (без анимации, прозрачный фон). -->
+<style>
+:root{
+  --bg:#ffffff; --fg:#1b2430; --muted:#5b6675; --line:#193356;
+  --fact:#193356; --conflict:#c62828; --hyp:#b26a00; --card:#f4f6f9;
+  --dur:0.7s; --step:0.9s;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 "Segoe UI",Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #d7dde5}
+h1{font-size:18px;margin:0;flex:1 1 280px}
+button{font:inherit;padding:6px 14px;border:1px solid var(--line);background:#fff;color:var(--line);border-radius:6px;cursor:pointer}
+button:hover{background:var(--line);color:#fff}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);padding:8px 16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#wrap{overflow-x:auto;padding:8px 8px 24px}
+svg{display:block;margin:0 auto}
+.axis{stroke:var(--line);stroke-width:3;stroke-linecap:round;fill:none}
+.ev{opacity:0}
+.ev .stem{stroke-width:1.5}
+.ev text{fill:var(--fg)}
+.ev .date{font-weight:700;font-size:13px}
+.ev .src{fill:var(--muted);font-size:11px}
+.ev .ttl{font-size:13px}
+.ev .tag{font-size:10px;font-weight:700;letter-spacing:.04em}
+.k-факт .dot,.k-факт .stem{fill:var(--fact);stroke:var(--fact)}
+.k-конфликт .dot,.k-конфликт .stem{fill:var(--conflict);stroke:var(--conflict)}
+.k-гипотеза .dot,.k-гипотеза .stem{fill:var(--hyp);stroke:var(--hyp)}
+.k-гипотеза .stem{stroke-dasharray:4 3}
+.k-факт .card{stroke:var(--fact)} .k-конфликт .card{stroke:var(--conflict)} .k-гипотеза .card{stroke:var(--hyp);stroke-dasharray:5 3}
+.card{fill:var(--card);stroke-width:1.5}
+.k-конфликт .tag{fill:var(--conflict)} .k-факт .tag{fill:var(--fact)} .k-гипотеза .tag{fill:var(--hyp)}
+.k-гипотеза .dot{fill:#fff;stroke-width:2.5}
+
+/* анимация включается классом .play на корне и выключается паузой / reduced-motion */
+.play .axis{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw var(--total) linear forwards}
+.play .ev{animation:pop var(--dur) ease-out forwards;animation-delay:calc(var(--i) * var(--step))}
+.play .k-конфликт .dot{animation:pulse 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * var(--step) + var(--dur));transform-box:fill-box;transform-origin:center}
+.paused *,.paused .ev,.paused .axis{animation-play-state:paused !important}
+.still .ev{opacity:1;animation:none}
+.still .axis{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+.still .dot{animation:none !important}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+@media (prefers-reduced-motion:reduce){
+  .ev{opacity:1 !important;animation:none !important}
+  .axis{stroke-dasharray:none !important;stroke-dashoffset:0 !important;animation:none !important}
+  .dot{animation:none !important}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#161b22;--fg:#e6edf3;--muted:#9aa7b5;--line:#7fa8e0;--fact:#7fa8e0;--conflict:#ff6b6b;--hyp:#e0a040;--card:#1f2630}
+  header{border-color:#2d3642} button{background:#161b22}
+}
+/* режим для вставки в Word: #static */
+.static{--bg:transparent}
+.static body{background:transparent}
+.static header,.static .legend,.static #wrap{padding:0}
+.static header button{display:none}
+@media print{header button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Хронология</h1>
+  <button id="pause" type="button">Пауза</button>
+  <button id="replay" type="button">Заново</button>
+  <button id="save" type="button">Скачать SVG</button>
+</header>
+<div class="legend"><span><i style="background:var(--fact)"></i>факт</span><span><i style="background:var(--conflict)"></i>конфликт</span><span><i style="background:#fff;border:2px solid var(--hyp)"></i>гипотеза</span></div>
+<div id="wrap"></div>
+
+<script id="meta" type="application/json">{"title":"Хронология дела (вымышленный пример)"}</script>
+<!-- СОБЫТИЯ: заполняет навык. kind: "факт" | "конфликт" | "гипотеза". source — «файл, стр./абз.» -->
+<script id="events" type="application/json">[
+ {"date":"12.03.2026","title":"Подписан договор поставки №14","source":"01_договор.docx, п. 1","kind":"факт"},
+ {"date":"01.04.2026","title":"Поставка товара по накладной","source":"02_накладная.pdf, стр. 1","kind":"факт"},
+ {"date":"20.04.2026","title":"Срок оплаты по договору истёк","source":"01_договор.docx, п. 4.2","kind":"факт"},
+ {"date":"25.04.2026","title":"Оплата, по словам ответчика","source":"03_отзыв.docx, абз. 3","kind":"гипотеза"},
+ {"date":"28.04.2026","title":"Банк: платёж не поступал","source":"04_выписка.xlsx, стр. 2","kind":"конфликт"},
+ {"date":"15.05.2026","title":"Направлена претензия","source":"05_претензия.docx, абз. 1","kind":"факт"},
+ {"date":"02.06.2026","title":"Иск принят к производству","source":"06_определение.pdf, стр. 1","kind":"факт"}
+]</script>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var root=document.documentElement;
+  var events=JSON.parse(document.getElementById("events").textContent);
+  var meta=JSON.parse(document.getElementById("meta").textContent);
+  document.getElementById("title").textContent=meta.title||"Хронология";
+  document.title=meta.title||"Хронология";
+  var isStatic=location.hash==="#static";
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(isStatic) root.classList.add("static");
+
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function wrap(s,n){var w=String(s).split(/\s+/),l=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n&&c){l.push(c);c=x}else c=(c+" "+x).trim()});if(c)l.push(c);return l}
+
+  var svg;
+  function build(){
+    var wrapEl=document.getElementById("wrap");wrapEl.innerHTML="";
+    var n=events.length,cardW=190,gap=40,pad=60;
+    var W=Math.max(900,pad*2+n*(cardW/2+gap)),H=420,axisY=H/2;
+    svg=el("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Хронология: "+n+" событий"});
+    var len=W-pad*2;
+    var ax=el("line",{class:"axis",x1:pad,y1:axisY,x2:W-pad,y2:axisY},svg);
+    var step=0.9,total=(n+1)*step;
+    svg.style.setProperty("--len",len);
+    svg.style.setProperty("--total",total+"s");
+    events.forEach(function(e,i){
+      var kind=["факт","конфликт","гипотеза"].indexOf(e.kind)>=0?e.kind:"факт";
+      var x=n===1?W/2:pad+len*(i/(n-1))*0.92+len*0.04;
+      var up=i%2===0,cy=up?axisY-150:axisY+30,stemY=up?axisY-20:axisY+20;
+      var g=el("g",{class:"ev k-"+kind},svg);g.style.setProperty("--i",i+1);
+      el("line",{class:"stem",x1:x,y1:axisY,x2:x,y2:up?cy+120:cy,},g);
+      el("circle",{class:"dot",cx:x,cy:axisY,r:7},g);
+      var cx=Math.min(Math.max(x-cardW/2,4),W-cardW-4);
+      var lines=wrap(e.title||"",26).slice(0,4);
+      var h=62+lines.length*16;
+      var top=up?axisY-20-h:axisY+20;
+      // сдвигаем ножку к краю карточки
+      g.querySelector(".stem").setAttribute("y2",up?top+h:top);
+      el("rect",{class:"card",x:cx,y:top,width:cardW,height:h,rx:6},g);
+      var t=el("text",{class:"tag",x:cx+8,y:top+14},g);t.textContent=kind.toUpperCase();
+      var d=el("text",{class:"date",x:cx+8,y:top+31},g);d.textContent=e.date||"[НЕТ ДАННЫХ]";
+      lines.forEach(function(s,j){var tt=el("text",{class:"ttl",x:cx+8,y:top+48+j*16},g);tt.textContent=s});
+      var sl=wrap(e.source||"[НЕТ ДАННЫХ]",34)[0];
+      var s=el("text",{class:"src",x:cx+8,y:top+h-8},g);s.textContent=sl;
+      var tl=document.createElementNS(NS,"title");tl.textContent=(e.date||"")+" — "+(e.title||"")+" ["+kind+"] "+(e.source||"");g.appendChild(tl);
+    });
+    wrapEl.appendChild(svg);
+  }
+  function start(){
+    root.classList.remove("play","still","paused");
+    document.getElementById("pause").textContent="Пауза";
+    if(isStatic||reduce){root.classList.add("still");document.getElementById("pause").style.display="none";return}
+    void svg.getBoundingClientRect();
+    root.classList.add("play");
+  }
+  build();start();
+  document.getElementById("pause").onclick=function(){
+    var p=root.classList.toggle("paused");this.textContent=p?"Продолжить":"Пауза";
+  };
+  document.getElementById("replay").onclick=function(){build();start()};
+  document.getElementById("save").onclick=function(){
+    var c=svg.cloneNode(true);
+    var css="text{font-family:'Segoe UI',Arial,sans-serif}.ev text{fill:#1b2430}.date{font-weight:700;font-size:13px}.src{fill:#5b6675;font-size:11px}.ttl{font-size:13px}.tag{font-size:10px;font-weight:700}.axis{stroke:#193356;stroke-width:3;fill:none}.card{fill:#f4f6f9;stroke-width:1.5}.stem{stroke-width:1.5}"+
+    ".k-факт .dot,.k-факт .stem{fill:#193356;stroke:#193356}.k-конфликт .dot,.k-конфликт .stem{fill:#c62828;stroke:#c62828}.k-гипотеза .dot{fill:#fff;stroke:#b26a00;stroke-width:2.5}.k-гипотеза .stem{stroke:#b26a00;stroke-dasharray:4 3}"+
+    ".k-факт .card{stroke:#193356}.k-конфликт .card{stroke:#c62828}.k-гипотеза .card{stroke:#b26a00;stroke-dasharray:5 3}.k-факт .tag{fill:#193356}.k-конфликт .tag{fill:#c62828}.k-гипотеза .tag{fill:#b26a00}";
+    var st=document.createElementNS(NS,"style");st.textContent=css;c.insertBefore(st,c.firstChild);
+    c.setAttribute("xmlns",NS);c.removeAttribute("style");
+    var b=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="timeline.svg";a.click();
+  };
+})();
+</script>
+</body>
+</html>
